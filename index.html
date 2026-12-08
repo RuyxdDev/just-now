@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#17297f">
+    <link rel="preload" href="assets/fonts/Race%20Sport.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <script src="menu.js" defer></script>
+    <script src="media.js" defer></script>
+    <script src="directions.js" defer></script>
+    <title>JUST NOW — школа танцев</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#home" aria-label="JUST NOW — на главную">JUST NOW</a>
+      <div class="menu-control">
+        <button class="menu-toggle" type="button" aria-label="Меню" popovertarget="site-menu"></button>
+        <ul class="menu-icon" aria-hidden="true">
+          <li></li>
+          <li></li>
+          <li></li>
+        </ul>
+      </div>
+      <nav class="site-menu" id="site-menu" popover aria-label="Основная навигация">
+        <a href="#home">Главная</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#directions">Направления</a>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="hero" aria-labelledby="hero-title">
+        <video class="hero-video" id="hero-video" src="assets/media/hero.mp4"
+          poster="assets/media/hero-poster.webp" preload="metadata" loop muted playsinline aria-hidden="true"></video>
+        <div class="hero-copy">
+          <h1 class="visually-hidden" id="hero-title">Школа танцев JUST NOW</h1>
+          <p>JUST NOW — школа танцев, где можно попробовать новое направление, освоить базу и найти свой стиль.</p>
+          <p>Приходи на тренировку. Будем разбирать движения, собирать связки и танцевать в своём темпе.</p>
+        </div>
+        <button class="motion-control" type="button" aria-controls="hero-video" data-motion-name="видео" hidden></button>
+      </section>
+      <section class="gallery" id="gallery" aria-label="Танцевальная галерея">
+        <div class="gallery-stage" id="gallery-frames">
+          <img class="gallery-frame" src="assets/media/gallery-01.webp" alt="Танцовщица в движении, общий план" width="640" height="800">
+          <img class="gallery-frame" src="assets/media/gallery-02.webp" alt="Портрет танцовщицы в движении" width="640" height="800" hidden>
+          <img class="gallery-frame" src="assets/media/gallery-03.webp" alt="Поворот танцовщицы на сером фоне" width="640" height="800" hidden>
+          <img class="gallery-frame" src="assets/media/gallery-04.webp" alt="Танцовщица в красном свете, крупный план" width="640" height="800" hidden>
+          <span class="gallery-wordmark" aria-hidden="true">JUST NOW</span>
+        </div>
+        <button class="motion-control" type="button" aria-controls="gallery-frames" data-motion-name="галерею" hidden></button>
+      </section>
+      <section class="directions" id="directions" aria-labelledby="directions-heading">
+        <div class="directions-stage">
+          <h2 id="directions-heading">Направления</h2>
+          <div class="directions-window">
+            <ul class="directions-cards" role="list">
+              <li class="direction-card direction-card--dark"
+                data-detail="Начинаем с грува и базовых шагов, затем собираем их в связки. Пробуем менять акценты под музыку и добавлять в движения свой характер."
+                data-preparation="Свободная одежда, чистые кроссовки и вода."
+                data-photos="gallery-03 hero-poster gallery-02 gallery-04">
+                <div class="direction-card-surface">
+                  <div class="direction-card-copy">
+                    <h3 id="direction-hip-hop">Хип-хоп</h3>
+                    <p>Грув, базовые шаги и работа с ритмом.</p>
+                  </div>
+                  <img class="direction-card-photo" src="assets/media/gallery-03.webp" alt="" decoding="async">
+                  <button class="direction-card-trigger" type="button" aria-labelledby="direction-hip-hop" aria-haspopup="dialog" aria-controls="direction-dialog"></button>
+                </div>
+              </li>
+              <li class="direction-card direction-card--red"
+                data-detail="Разбираем шаги и перенос веса, соединяя их с мягким движением корпуса. Работаем в своём темпе и постепенно ускоряемся под хаус-музыку."
+                data-preparation="Кроссовки, в которых удобно переносить вес и поворачиваться, и бутылка воды."
+                data-photos="gallery-01 gallery-04 gallery-03 hero-poster">
+                <div class="direction-card-surface">
+                  <div class="direction-card-copy">
+                    <h3 id="direction-house">Хаус</h3>
+                    <p>Быстрые шаги, мягкий кач и свобода движения.</p>
+                  </div>
+                  <button class="direction-card-trigger" type="button" aria-labelledby="direction-house" aria-haspopup="dialog" aria-controls="direction-dialog"></button>
+                </div>
+              </li>
+              <li class="direction-card"
+                data-detail="Исследуем баланс, вес и дыхание через простые задачи. Учимся свободно переходить с пола в стойку и связывать отдельные движения в танцевальные фразы."
+                data-preparation="Мягкая одежда, в которой удобно опускаться на пол и свободно двигаться."
+                data-photos="hero-poster gallery-02 gallery-01 gallery-03">
+                <div class="direction-card-surface">
+                  <div class="direction-card-copy">
+                    <h3 id="direction-contemporary">Контемп</h3>
+                    <p>Баланс, дыхание и работа с полом.</p>
+                  </div>
+                  <img class="direction-card-photo" src="assets/media/gallery-01.webp" alt="" decoding="async">
+                  <button class="direction-card-trigger" type="button" aria-labelledby="direction-contemporary" aria-haspopup="dialog" aria-controls="direction-dialog"></button>
+                </div>
+              </li>
+              <li class="direction-card direction-card--dark"
+                data-detail="Тренируем изоляции и чёткие акценты, разбираем короткую хореографию. Пробуем разные способы исполнить одну и ту же связку."
+                data-preparation="Удобная одежда, чистые кроссовки и вода."
+                data-photos="gallery-04 gallery-01 gallery-02 gallery-03">
+                <div class="direction-card-surface">
+                  <div class="direction-card-copy">
+                    <h3 id="direction-jazz-funk">Джаз-фанк</h3>
+                    <p>Чёткие акценты и выразительная хореография.</p>
+                  </div>
+                  <button class="direction-card-trigger" type="button" aria-labelledby="direction-jazz-funk" aria-haspopup="dialog" aria-controls="direction-dialog"></button>
+                </div>
+              </li>
+              <li class="direction-card direction-card--red"
+                data-detail="Начинаем с осанки, шага и переноса веса. Добавляем пластику рук и корпуса, а затем соединяем базовые элементы в небольшую хореографию."
+                data-preparation="Удобная одежда. Подходящую обувь для первого занятия можно уточнить у преподавателя."
+                data-photos="gallery-02 gallery-03 gallery-04 gallery-01">
+                <div class="direction-card-surface">
+                  <div class="direction-card-copy">
+                    <h3 id="direction-heels">Хай-хилс</h3>
+                    <p>Пластика, осанка и техника танца на каблуках.</p>
+                  </div>
+                  <button class="direction-card-trigger" type="button" aria-labelledby="direction-heels" aria-haspopup="dialog" aria-controls="direction-dialog"></button>
+                </div>
+              </li>
+              <li class="direction-card direction-card--yellow"
+                data-detail="Пробуем двигаться под разную музыку и без неё. Простые задания на пространство, темп и внимание помогают находить собственные движения."
+                data-preparation="Одежда, которая не сковывает движения, и бутылка воды."
+                data-photos="gallery-04 hero-poster gallery-03 gallery-02">
+                <div class="direction-card-surface">
+                  <div class="direction-card-copy">
+                    <h3 id="direction-improvisation">Импровизация</h3>
+                    <p>Практика, в которой можно найти свой способ двигаться.</p>
+                  </div>
+                  <button class="direction-card-trigger" type="button" aria-labelledby="direction-improvisation" aria-haspopup="dialog" aria-controls="direction-dialog"></button>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer" id="footer">
+      <div class="site-footer-inner">
+        <p class="site-footer-wordmark">JUST NOW</p>
+        <p class="site-footer-label">Школа танцев</p>
+        <div class="site-footer-links">
+          <nav aria-label="Разделы сайта в подвале">
+            <a href="#gallery">Галерея</a>
+            <a href="#directions">Направления</a>
+          </nav>
+          <a class="site-footer-top" href="#home">
+            Наверх <img src="assets/icons/arrow-up-right.svg" width="15" height="15" alt="">
+          </a>
+        </div>
+      </div>
+    </footer>
+    <dialog class="direction-dialog" id="direction-dialog" aria-labelledby="direction-dialog-title">
+      <form class="direction-dialog-controls" method="dialog">
+        <button class="direction-dialog-close" type="submit" aria-label="Закрыть">
+          <img src="assets/icons/x-lg.svg" width="17" height="17" alt="">
+        </button>
+      </form>
+      <div class="direction-dialog-content" role="region" aria-label="О направлении" tabindex="0" autofocus>
+        <div class="direction-dialog-grid">
+          <section class="direction-tile direction-tile--wide direction-tile--hero" aria-labelledby="direction-dialog-title">
+            <img class="direction-tile-photo" alt="" decoding="async">
+            <div class="direction-tile-intro">
+              <h2 id="direction-dialog-title"></h2>
+              <p data-dialog-lead></p>
+            </div>
+          </section>
+          <div class="direction-tile">
+            <img class="direction-tile-photo" alt="" decoding="async">
+          </div>
+          <section class="direction-tile direction-tile--copy direction-tile--accent" aria-labelledby="direction-detail-heading">
+            <h3 id="direction-detail-heading">На занятии</h3>
+            <p data-dialog-detail></p>
+          </section>
+          <div class="direction-tile direction-tile--wide direction-tile--feature">
+            <img class="direction-tile-photo" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="direction-tile">
+            <img class="direction-tile-photo" alt="" loading="lazy" decoding="async">
+          </div>
+          <section class="direction-tile direction-tile--copy" aria-labelledby="direction-preparation-heading">
+            <h3 id="direction-preparation-heading">Что взять с собой</h3>
+            <p data-dialog-preparation></p>
+          </section>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
