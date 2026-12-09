@@ -475,10 +475,20 @@ body {
   position: absolute;
   inset: 0;
   overflow: clip;
-  mask-image: linear-gradient(
-    rgb(0 0 0 / 55%),
-    rgb(0 0 0 / 34%) calc(var(--header-clearance) + 35px),
-    #000 calc(var(--header-clearance) + 115px));
+  isolation: isolate;
+}
+
+.directions--animated .directions-window::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  block-size: calc(var(--header-clearance) + 115px);
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--warm-white) 45%, transparent),
+    color-mix(in srgb, var(--warm-white) 66%, transparent) calc(var(--header-clearance) + 35px),
+    transparent);
 }
 
 .directions--animated .directions-cards {
@@ -486,6 +496,7 @@ body {
 
   position: absolute;
   inset: 0;
+  isolation: isolate;
   display: block;
   padding: 0;
 }
@@ -496,11 +507,7 @@ body {
   inline-size: min(78%, 25rem);
   min-block-size: 0;
   aspect-ratio: 1.6;
-  transform: var(--card-transform);
-}
-
-.directions--animated .direction-card-surface {
-  filter: brightness(var(--card-brightness, 1));
+  transform: translateX(-200vw);
 }
 
 .directions--animated .direction-card-copy {
