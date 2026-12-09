@@ -341,7 +341,6 @@ body {
 
 .direction-card {
   position: relative;
-  z-index: var(--card-layer, auto);
   inline-size: min(100%, 22rem);
   min-block-size: 8.5rem;
 }
@@ -453,7 +452,7 @@ body {
 }
 
 .directions--animated {
-  --directions-scroll-step: clamp(10rem, 45vw, 15rem);
+  --directions-scroll-step: clamp(11rem, 50vw, 17rem);
   --directions-travel: calc(var(--directions-intervals) * var(--directions-scroll-step));
   min-block-size: calc(100svh + var(--directions-travel));
   scroll-margin-block-start: 0;
@@ -462,25 +461,29 @@ body {
 .directions--animated .directions-stage {
   position: sticky;
   inset-block-start: 0;
-  display: flex;
-  flex-direction: column;
   block-size: 100svh;
   padding-block: calc(var(--header-clearance) + 10px) 0;
 }
 
 .directions--animated h2 {
+  position: relative;
+  z-index: 1;
   margin-block-end: 0;
 }
 
 .directions--animated .directions-window {
-  position: relative;
-  flex: 1;
-  min-block-size: 0;
+  position: absolute;
+  inset: 0;
   overflow: clip;
-  mask-image: linear-gradient(transparent, #000 13%, #000 86%, transparent);
+  mask-image: linear-gradient(
+    rgb(0 0 0 / 55%),
+    rgb(0 0 0 / 34%) calc(var(--header-clearance) + 35px),
+    #000 calc(var(--header-clearance) + 115px));
 }
 
 .directions--animated .directions-cards {
+  --card-shadow: 0 -4px 14px rgb(0 0 0 / 19%), 0 9px 20px rgb(0 0 0 / 13%);
+
   position: absolute;
   inset: 0;
   display: block;
@@ -490,10 +493,23 @@ body {
 .directions--animated .direction-card {
   position: absolute;
   inset: 50% auto auto 50%;
-  inline-size: min(64%, 21rem);
+  inline-size: min(78%, 25rem);
   min-block-size: 0;
   aspect-ratio: 1.6;
   transform: var(--card-transform);
+}
+
+.directions--animated .direction-card-surface {
+  filter: brightness(var(--card-brightness, 1));
+}
+
+.directions--animated .direction-card-copy {
+  justify-content: flex-start;
+  padding-block-start: clamp(20px, 7vw, 34px);
+}
+
+.directions--animated .direction-card-trigger::after {
+  inset: 12px 12px auto auto;
 }
 
 .site-footer {

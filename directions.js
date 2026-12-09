@@ -11,9 +11,11 @@ const directionDialogDetail = directionDialog.querySelector('[data-dialog-detail
 const directionDialogPreparation = directionDialog.querySelector('[data-dialog-preparation]');
 const directionDialogPhotos = [...directionDialog.querySelectorAll('.direction-tile-photo')];
 const directionIntervals = directionCards.length - 1;
-const scrollResponse = 13;
+const scrollResponse = 10.5;
+const scrollSettleDelay = 110;
 let directionsFrame;
 let lastFrameTime;
+let lastScrollTime = -Infinity;
 let displayedProgress = 0;
 let scrollVelocity = 0;
 let dialogTrigger;
@@ -29,32 +31,53 @@ function directionsProgress() {
   return Math.max(0, Math.min(1, -bounds.top / scrollTravel(bounds)));
 }
 
+function settledProgress(progress) {
+  return Math.round(progress * directionIntervals) / directionIntervals;
+}
+
+function smoothStep(value) {
+  const t = Math.max(0, Math.min(1, value));
+  return t * t * (3 - 2 * t);
+}
+
 function renderDirections(progress) {
   const activePosition = progress * directionIntervals;
-  const step = directionCards[0].offsetHeight * 1.08;
+  const cardHeight = directionCards[0].offsetHeight;
+  const spacing = cardHeight * 0.69;
   const windowHeight = directionsWindow.clientHeight;
-  const verticalRadius = Math.max(step, windowHeight * 0.55);
   const windowWidth = Math.min(directionsWindow.clientWidth, 540);
-  const entryOffset = Math.min(windowHeight * 0.26, step * 1.6);
-  const exitOffset = Math.min(windowHeight * 0.17, step * 1.1);
-  const verticalOffset = -entryOffset + progress * (entryOffset + exitOffset);
+  const radius = Math.max(cardHeight * 3.2, windowHeight * 0.78);
+  const angleStep = spacing / radius;
+  const entryOffset = Math.min(windowHeight * 0.24, spacing * 1.5);
+  const exitOffset = Math.min(windowHeight * 0.16, spacing);
+  const centerX = windowWidth * 0.085 - radius;
+  const entry = smoothStep(1 - activePosition / 3);
+  const exit = smoothStep(1 - (directionIntervals - activePosition) / 3);
+  const centerY = exit * exitOffset - entry * entryOffset;
 
   directionCards.forEach((card, index) => {
     const distance = index - activePosition;
-    const y = distance * step;
-    const curve = Math.max(-1, Math.min(1, y / verticalRadius));
-    const x = windowWidth * (0.075 - 0.22 * curve ** 2);
-    const angle = curve * 38;
-    const scale = 1 - 0.07 * Math.abs(curve);
+    // Keep cards beyond the visible half-circle from curling back into view.
+    const angle = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, distance * angleStep));
+    // Both cards are level at the handoff so the foremost one never snaps in angle.
+    const tilt = angle * 1.3 * smoothStep((Math.abs(distance) - 0.5) * 2);
+    const cosine = Math.cos(angle);
+    const x = centerX + radius * cosine;
+    const y = centerY + radius * Math.sin(angle);
+    const depth = 1 - cosine;
+    const scale = 1 - depth * 0.24;
 
-    card.style.setProperty('--card-transform', `translate(-50%, -50%) translate3d(${x}px, ${y + verticalOffset}px, 0) rotate(${angle}deg) scale(${scale})`);
-    card.style.setProperty('--card-layer', 100 - Math.round(Math.abs(distance) * 10));
+    card.style.setProperty('--card-transform', `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) rotate(${tilt}rad) scale(${scale})`);
+    card.style.setProperty('--card-brightness', 1 - depth * 0.28);
   });
 }
 
 function advanceDirections(now) {
   directionsFrame = undefined;
-  const target = directionsProgress();
+  const progress = directionsProgress();
+  const scrolling = now - lastScrollTime < scrollSettleDelay;
+  const restingProgress = settledProgress(progress);
+  const target = scrolling ? progress : restingProgress;
   const seconds = Math.min(0.05, (now - (lastFrameTime ?? now - 16)) / 1000);
   lastFrameTime = now;
 
@@ -71,6 +94,7 @@ function advanceDirections(now) {
     displayedProgress = target;
     scrollVelocity = 0;
     lastFrameTime = undefined;
+    if (scrolling && target !== restingProgress) scheduleDirections();
   } else {
     scheduleDirections();
   }
@@ -83,14 +107,20 @@ function scheduleDirections() {
   directionsFrame = window.requestAnimationFrame(advanceDirections);
 }
 
+function handleDirectionsScroll() {
+  lastScrollTime = window.performance.now();
+  scheduleDirections();
+}
+
 function syncDirections() {
   window.cancelAnimationFrame(directionsFrame);
   directionsFrame = undefined;
   lastFrameTime = undefined;
+  lastScrollTime = -Infinity;
   scrollVelocity = 0;
   if (!directionMotion.matches) return;
 
-  displayedProgress = directionsProgress();
+  displayedProgress = settledProgress(directionsProgress());
   renderDirections(displayedProgress);
 }
 
@@ -132,5 +162,5 @@ directionDialog.addEventListener('close', () => {
 
 setDirectionsMotion();
 directionMotion.addEventListener('change', setDirectionsMotion);
-window.addEventListener('scroll', scheduleDirections, { passive: true });
+window.addEventListener('scroll', handleDirectionsScroll, { passive: true });
 window.addEventListener('resize', syncDirections);
