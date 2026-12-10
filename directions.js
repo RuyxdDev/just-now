@@ -40,6 +40,7 @@ function makeEdgeCard(index) {
 
 function setEdgeCount(count) {
   if (count === edgeCount && slots.length) return;
+  const sourceIndex = slots.find(slot => slot.card.contains(dialogTrigger ?? null))?.index;
   directionList.querySelectorAll('[data-repeat]').forEach(card => card.remove());
   edgeCount = count;
   const before = document.createDocumentFragment();
@@ -53,6 +54,11 @@ function setEdgeCount(count) {
   slots = Array.from(directionList.children, (card, i) => ({
     card, index: i - count, visible: undefined
   }));
+  if (sourceIndex !== undefined && !dialogTrigger.isConnected) {
+    const original = document.getElementById(dialogTrigger.getAttribute('aria-labelledby'));
+    const source = slots[sourceIndex + count]?.card ?? original.closest('.direction-card');
+    dialogTrigger = source.querySelector('button');
+  }
 }
 
 function readScrollPosition() {
@@ -75,8 +81,9 @@ function renderDirections() {
     const cosine = Math.cos(angle);
     const x = centerX - radius * (1 - cosine);
     const y = radius * Math.sin(angle);
-    const t = Math.max(0, Math.min(1, (Math.abs(distance) - 0.5) * 2));
-    const tilt = angle * 1.3 * t * t * (3 - 2 * t);
+    // Let the arc carry the card through the center. Ease the tilt in over several cards.
+    const bend = Math.max(0, Math.abs(distance) - 0.5);
+    const tilt = Math.sign(distance) * angleStep * 1.15 * bend * bend / (bend + 0.4);
     const scale = 1 - (1 - cosine) * 0.24;
     slot.card.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) rotate(${tilt}rad) scale(${scale})`;
   }
@@ -170,6 +177,13 @@ directionCards.forEach((card, index) => {
   });
 });
 
+function updateCardInset() {
+  const rect = dialogTrigger.getBoundingClientRect();
+  const inset = [rect.top, window.innerWidth - rect.right, window.innerHeight - rect.bottom, rect.left]
+    .map(value => `${Math.max(0, value)}px`).join(' ');
+  directionDialog.style.setProperty('--card-inset', inset);
+}
+
 directionList.addEventListener('click', (event) => {
   const trigger = event.target.closest('.direction-card-trigger');
   if (!trigger) return;
@@ -183,8 +197,29 @@ directionList.addEventListener('click', (event) => {
     photo.src = `assets/media/${photos[photoIndex]}.webp`;
   });
   dialogTrigger = trigger;
+  updateCardInset();
   directionDialog.showModal();
   directionDialogContent.scrollTop = 0;
+  directionDialog.classList.add('is-expanded');
+});
+
+async function closeDirectionDialog() {
+  if (!directionDialog.classList.contains('is-expanded')) return;
+  updateCardInset();
+  directionDialog.classList.remove('is-expanded');
+  // Keep the page locked until the closing transition finishes, including a quick reversal.
+  const transitions = directionDialog.getAnimations();
+  await Promise.allSettled(transitions.map(transition => transition.finished));
+  directionDialog.close();
+}
+
+directionDialog.querySelectorAll('.direction-dialog-close').forEach(button => {
+  button.addEventListener('click', closeDirectionDialog);
+});
+
+directionDialog.addEventListener('cancel', event => {
+  event.preventDefault();
+  closeDirectionDialog();
 });
 
 directionDialog.addEventListener('close', () => {

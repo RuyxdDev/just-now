@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#17297f">
     <link rel="preload" href="assets/fonts/Race%20Sport.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="styles.css">
-    <script src="menu.js" defer></script>
+    <script src="menu.js?v=2" defer></script>
     <script src="media.js" defer></script>
     <script src="directions.js" defer></script>
     <title>JUST NOW — школа танцев</title>
@@ -15,19 +15,44 @@
     <header class="site-header">
       <a class="wordmark" href="#home" aria-label="JUST NOW — на главную">JUST NOW</a>
       <div class="menu-control">
-        <button class="menu-toggle" type="button" aria-label="Меню" popovertarget="site-menu"></button>
+        <button class="menu-toggle" type="button" aria-label="Меню" aria-controls="site-menu" aria-expanded="false" aria-haspopup="dialog"></button>
         <ul class="menu-icon" aria-hidden="true">
           <li></li>
           <li></li>
           <li></li>
         </ul>
       </div>
-      <nav class="site-menu" id="site-menu" popover aria-label="Основная навигация">
-        <a href="#home">Главная</a>
-        <a href="#gallery">Галерея</a>
-        <a href="#directions">Направления</a>
-      </nav>
     </header>
+    <dialog class="site-menu" id="site-menu" aria-labelledby="site-menu-title">
+      <div class="site-header">
+        <a class="wordmark" href="#home" aria-label="JUST NOW — на главную">JUST NOW</a>
+        <form class="menu-control" method="dialog">
+          <button class="menu-toggle" type="submit" aria-label="Закрыть меню" autofocus></button>
+          <ul class="menu-icon" aria-hidden="true">
+            <li></li>
+            <li></li>
+            <li></li>
+          </ul>
+        </form>
+      </div>
+      <div class="site-menu-sheet">
+        <h2 id="site-menu-title">Меню</h2>
+        <nav class="site-menu-links" aria-label="Основная навигация">
+          <a href="#home">
+            <span>Главная</span>
+            <img src="assets/media/hero-poster.webp" alt="" width="90" height="112" decoding="async">
+          </a>
+          <a href="#gallery">
+            <span>Галерея</span>
+            <img src="assets/media/gallery-02.webp" alt="" width="90" height="112" decoding="async">
+          </a>
+          <a href="#directions">
+            <span>Направления</span>
+            <img src="assets/media/gallery-01.webp" alt="" width="90" height="112" decoding="async">
+          </a>
+        </nav>
+      </div>
+    </dialog>
 
     <main id="home">
       <section class="hero" aria-labelledby="hero-title">
@@ -184,29 +209,55 @@
       </section>
     </main>
     <footer class="site-footer" id="footer">
-      <div class="site-footer-inner">
-        <p class="site-footer-wordmark">JUST NOW</p>
-        <p class="site-footer-label">Школа танцев</p>
-        <div class="site-footer-links">
+      <div class="site-footer-band">
+        <div class="site-footer-inner site-footer-intro">
+          <h2>Школа танцев</h2>
+          <p>Пробуй новое, осваивай базу и находи свой стиль. Танцуем в своём темпе.</p>
+        </div>
+      </div>
+      <div class="site-footer-band">
+        <div class="site-footer-inner site-footer-links">
           <nav aria-label="Разделы сайта в подвале">
-            <a href="#gallery">Галерея</a>
-            <a href="#directions">Направления</a>
+            <h3>Разделы</h3>
+            <a class="site-footer-link" href="#home">Главная</a>
+            <a class="site-footer-link" href="#gallery">Галерея</a>
+            <a class="site-footer-link" href="#directions">Направления</a>
           </nav>
-          <a class="site-footer-top" href="#home">
-            Наверх <img src="assets/icons/arrow-up-right.svg" width="15" height="15" alt="">
-          </a>
+          <section aria-labelledby="footer-maps-title">
+            <h3 id="footer-maps-title">На картах</h3>
+            <a class="site-footer-link" aria-disabled="true">Яндекс</a>
+            <a class="site-footer-link" aria-disabled="true">2ГИС</a>
+          </section>
+        </div>
+      </div>
+      <div class="site-footer-band">
+        <div class="site-footer-inner site-footer-phone">
+          <h3>Телефон</h3>
+          <a aria-disabled="true">+7 (___) ___-__-__</a>
+        </div>
+      </div>
+      <div class="site-footer-band">
+        <ul class="site-footer-contacts" aria-label="Контакты и соцсети">
+          <li><a aria-disabled="true" style="--contact-icon: url('assets/icons/instagram.svg')">Инста</a></li>
+          <li><a aria-disabled="true" style="--contact-icon: url('assets/icons/telegram.svg')">Telegram</a></li>
+          <li><a aria-disabled="true" style="--contact-icon: url('assets/icons/vk.svg')">ВК</a></li>
+          <li><a aria-disabled="true" style="--contact-icon: url('assets/icons/geo-alt.svg')">Яндекс</a></li>
+          <li><a aria-disabled="true" style="--contact-icon: url('assets/icons/map.svg')">2ГИС</a></li>
+          <li><a aria-disabled="true" style="--contact-icon: url('assets/icons/telephone.svg')">Телефон</a></li>
+        </ul>
+      </div>
+      <div class="site-footer-band">
+        <div class="site-footer-inner site-footer-brand">
+          <a class="site-footer-wordmark" href="#home" aria-label="JUST NOW — наверх">JUST NOW</a>
+          <a class="site-footer-top" href="#home">Наверх <img src="assets/icons/arrow-up-right.svg" width="14" height="14" alt=""></a>
         </div>
       </div>
     </footer>
     <dialog class="direction-dialog" id="direction-dialog" aria-labelledby="direction-dialog-title">
-      <form class="direction-dialog-controls" method="dialog">
-        <button class="direction-dialog-close" type="submit" aria-label="Закрыть">
-          <img src="assets/icons/x-lg.svg" width="17" height="17" alt="">
-        </button>
-      </form>
       <div class="direction-dialog-content" role="region" aria-label="О направлении" tabindex="0" autofocus>
         <div class="direction-dialog-grid">
           <section class="direction-tile direction-tile--wide direction-tile--hero" aria-labelledby="direction-dialog-title">
+            <button class="direction-dialog-close" type="button">Закрыть</button>
             <img class="direction-tile-photo" alt="" decoding="async">
             <div class="direction-tile-intro">
               <h2 id="direction-dialog-title"></h2>
@@ -225,6 +276,7 @@
           </div>
           <div class="direction-tile">
             <img class="direction-tile-photo" alt="" loading="lazy" decoding="async">
+            <button class="direction-dialog-close" type="button">Закрыть</button>
           </div>
           <section class="direction-tile direction-tile--copy" aria-labelledby="direction-preparation-heading">
             <h3 id="direction-preparation-heading">Что взять с собой</h3>
